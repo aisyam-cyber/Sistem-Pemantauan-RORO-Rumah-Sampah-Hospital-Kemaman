@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>e-RORO | Unit Penyeliaan Hospital Kemaman</title>
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Plus Jakarta Sans -->
@@ -21,7 +21,6 @@
       color: #0f172a;
     }
 
-    /* Sidebar Transitions */
     .sidebar {
       transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease;
     }
@@ -43,7 +42,6 @@
       padding-right: 0;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -59,7 +57,6 @@
       background: #94a3b8;
     }
 
-    /* Smooth Fade */
     .view-section {
       animation: fadeIn 0.25s ease-out;
     }
@@ -68,9 +65,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* =====================================================================
-       GAYA CETAKAN RASMI PDF (@media print)
-       ===================================================================== */
     @media print {
       @page {
         size: A4 landscape;
@@ -125,22 +119,19 @@
 </head>
 <body class="antialiased overflow-x-hidden">
 
-  <!-- ===================================================================== -->
-  <!-- KONFIGURASI UTAMA: MASUKKAN URL WEB APP GOOGLE APPS SCRIPT ANDA DI SINI -->
-  <!-- ===================================================================== -->
+  <!-- URL WEB APP GOOGLE APPS SCRIPT -->
   <script>
-    const WEB_APP_URL = "https://script.google.com/a/macros/moh.gov.my/s/AKfycbykFBBQkqqAjq-W6BIt95F0vhTGeyzMsVlDKfM1ZXV6_O0fBjiBcrZmJdstGzLUOmDyRQ/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzTLZUUcf4QI5_sbxlTJN1Ay1EMByw1oxNANITCYAkul-9xCM55Z-obRVKMXtUQzvBAfw/exec";
   </script>
 
   <div class="min-h-screen flex bg-slate-100">
-    
+
     <!-- Mobile Backdrop -->
     <div id="mobileBackdrop" onclick="toggleMobileSidebar()" class="no-print fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-30 hidden lg:hidden"></div>
 
     <!-- SIDEBAR INTERAKTIF -->
     <aside id="sidebar" class="no-print sidebar sidebar-expanded fixed lg:sticky top-0 left-0 z-40 h-screen bg-slate-900 text-slate-200 flex flex-col justify-between shadow-2xl -translate-x-full lg:translate-x-0 select-none">
-      
-      <!-- Top Brand & Collapse Toggle -->
+
       <div>
         <div class="h-20 px-4 flex items-center justify-between border-b border-slate-800/80">
           <div class="flex items-center gap-3 overflow-hidden">
@@ -155,13 +146,12 @@
               <p class="text-xs text-slate-400 font-medium truncate">Hospital Kemaman</p>
             </div>
           </div>
-          
+
           <button onclick="toggleSidebarWidth()" title="Kecilkan / Besarkan Sidebar" class="hidden lg:flex w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white items-center justify-center transition">
             <i id="collapseIcon" data-lucide="panel-left-close" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <!-- Navigation Menu -->
         <nav class="p-3 space-y-1.5 mt-2">
           <button onclick="switchView('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all bg-teal-600 text-white shadow-md shadow-teal-600/25">
             <div class="flex items-center gap-3">
@@ -170,7 +160,7 @@
             </div>
           </button>
 
-          <button onclick="switchView('borang')" data-nav="borang" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
+          <button onclick="openNewForm()" data-nav="borang" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
             <div class="flex items-center gap-3">
               <i data-lucide="clipboard-plus" class="w-5 h-5 shrink-0"></i>
               <span class="nav-label">Borang Pemantauan</span>
@@ -203,7 +193,6 @@
         </nav>
       </div>
 
-      <!-- Bottom Unit Card -->
       <div class="p-3 border-t border-slate-800/80">
         <div class="bg-slate-800/70 rounded-xl p-3 flex items-center gap-3">
           <div class="w-9 h-9 rounded-lg bg-slate-700 flex items-center justify-center text-teal-400 shrink-0">
@@ -219,7 +208,7 @@
 
     <!-- MAIN CONTENT AREA -->
     <div class="flex-1 flex flex-col min-w-0">
-      
+
       <!-- Top Header Bar -->
       <header class="no-print sticky top-0 z-20 h-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between">
         <div class="flex items-center gap-3">
@@ -249,7 +238,7 @@
 
         <!-- ==================== 1. VIEW: DASHBOARD ==================== -->
         <section id="view-dashboard" class="view-section space-y-6">
-          
+
           <!-- KPI Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-start justify-between">
@@ -367,15 +356,19 @@
             <form id="roroForm" onsubmit="handleFormSubmit(event)" class="p-6 space-y-6">
               <input type="hidden" id="editMode" value="false" />
               <input type="hidden" id="f_idRekod" />
-              <input type="hidden" id="f_tarikhMasa" />
 
-              <!-- Seksyen A: Maklumat Penyelia -->
+              <!-- Seksyen A: Maklumat Penyelia & Tarikh/Masa -->
               <div>
                 <h3 class="text-xs font-extrabold uppercase tracking-wider text-teal-700 mb-3 flex items-center gap-2">
                   <span class="w-5 h-5 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center text-[11px]">1</span>
-                  Maklumat Pegawai Pemantau
+                  Maklumat Pegawai Pemantau &amp; Masa Laporan
                 </h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Tarikh &amp; Masa Pemantauan *</label>
+                    <input type="datetime-local" id="f_tarikhMasa" step="1" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none" />
+                  </div>
+
                   <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Penyelia / Pemantau *</label>
                     <input type="text" id="f_namaPenyelia" list="penyeliaPresets" required placeholder="Contoh: MOHD MUSTAKIM BIN HAJI MOHAMAD" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none uppercase" />
@@ -391,7 +384,7 @@
                   </div>
 
                   <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Jawatan & Gred *</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Jawatan &amp; Gred *</label>
                     <input type="text" id="f_jawatanGred" list="jawatanPresets" required placeholder="Contoh: Penolong Pegawai Perubatan U6" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none" />
                     <datalist id="jawatanPresets">
                       <option value="Penolong Pegawai Perubatan U6 KUP">
@@ -407,7 +400,7 @@
               <div class="pt-4 border-t border-slate-100">
                 <h3 class="text-xs font-extrabold uppercase tracking-wider text-teal-700 mb-3 flex items-center gap-2">
                   <span class="w-5 h-5 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center text-[11px]">2</span>
-                  Butiran Operasi & Tong RORO
+                  Butiran Operasi &amp; Tong RORO
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   <div>
@@ -454,11 +447,11 @@
               <div class="pt-4 border-t border-slate-100">
                 <h3 class="text-xs font-extrabold uppercase tracking-wider text-teal-700 mb-3 flex items-center gap-2">
                   <span class="w-5 h-5 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center text-[11px]">3</span>
-                  Senarai Semak Audit Kebersihan & Fizikal
+                  Senarai Semak Audit Kebersihan &amp; Fizikal
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
-                    <label class="block text-xs font-bold text-slate-700 mb-2">Audit Lantai & Tumpahan</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-2">Audit Lantai &amp; Tumpahan</label>
                     <select id="f_auditLantai" onchange="autoSuggestCleanliness()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold bg-white">
                       <option value="PATUH">PATUH</option>
                       <option value="TIDAK PATUH">TIDAK PATUH</option>
@@ -466,7 +459,7 @@
                   </div>
 
                   <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
-                    <label class="block text-xs font-bold text-slate-700 mb-2">Kawalan Vektor & Perosak</label>
+                    <label class="block text-xs font-bold text-slate-700 mb-2">Kawalan Vektor &amp; Perosak</label>
                     <select id="f_auditVektor" onchange="autoSuggestCleanliness()" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold bg-white">
                       <option value="PATUH">PATUH</option>
                       <option value="TIDAK PATUH">TIDAK PATUH</option>
@@ -503,7 +496,7 @@
                 </div>
 
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Catatan & Tindakan Pembetulan</label>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Catatan &amp; Tindakan Pembetulan</label>
                   <textarea id="f_catatanTindakan" rows="3" placeholder="Nyatakan ulasan keadaan lantai, bau, limpahan air sisa atau tindakan susulan jika berkaitan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none">TIADA</textarea>
                 </div>
               </div>
@@ -524,14 +517,14 @@
 
         <!-- ==================== 3. VIEW: SENARAI REKOD ==================== -->
         <section id="view-rekod" class="view-section hidden space-y-4">
-          
+
           <!-- Filter Bar -->
           <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
             <div class="relative flex-1">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
               <input type="text" id="searchInput" onkeyup="renderRecordsTable()" placeholder="Cari ID Rekod, nama penyelia, konsesi atau catatan..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
             </div>
-            
+
             <div class="flex flex-wrap gap-2">
               <select id="filterStatusTong" onchange="renderRecordsTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white text-slate-700">
                 <option value="">Semua Status Tong</option>
@@ -559,9 +552,9 @@
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
-                    <th class="py-3.5 px-4">ID & Masa</th>
+                    <th class="py-3.5 px-4">ID &amp; Masa</th>
                     <th class="py-3.5 px-4">Penyelia</th>
-                    <th class="py-3.5 px-4">Konsesi & Berat</th>
+                    <th class="py-3.5 px-4">Konsesi &amp; Berat</th>
                     <th class="py-3.5 px-4">Status Tong</th>
                     <th class="py-3.5 px-4">Audit (L / V / B / F)</th>
                     <th class="py-3.5 px-4">Kebersihan</th>
@@ -578,8 +571,8 @@
 
         <!-- ==================== 4. VIEW: LAPORAN BULANAN & CETAK PDF ==================== -->
         <section id="view-laporan" class="view-section hidden space-y-5">
-          
-          <!-- Bar Kawalan Bulan & Cetak (Disembunyikan semasa print) -->
+
+          <!-- Bar Kawalan Bulan & Cetak -->
           <div class="no-print bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="flex flex-wrap items-center gap-3">
               <div>
@@ -628,9 +621,9 @@
             </div>
           </div>
 
-          <!-- KERTAS LAPORAN RASMI (UNTUK CETAKAN PDF A4) -->
+          <!-- KERTAS LAPORAN RASMI -->
           <div id="printableReportArea" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-10 space-y-6">
-            
+
             <!-- Kepala Surat Rasmi -->
             <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
@@ -640,7 +633,7 @@
               </div>
               <div class="sm:text-right">
                 <span class="inline-block px-3 py-1 rounded bg-slate-900 text-white text-xs font-bold uppercase tracking-wider">Laporan Bulanan e-RORO</span>
-                <p id="repDateRangeText" class="text-xs font-bold text-slate-800 mt-1.5">Tempoh: 01/07/2026 hingga 31/07/2026</p>
+                <p id="repDateRangeText" class="text-xs font-bold text-slate-800 mt-1.5">Tempoh: 01/12/2026 hingga 31/12/2026</p>
                 <p id="repGeneratedAt" class="text-[11px] text-slate-500">Tarikh Dijana: -</p>
               </div>
             </div>
@@ -648,7 +641,7 @@
             <!-- Tajuk Laporan -->
             <div class="text-center">
               <h3 id="repMainHeading" class="text-base font-extrabold uppercase underline text-slate-900">
-                LAPORAN PEMANTAUAN HARIAN TONG RORO & KEBERSIHAN RUMAH SAMPAH BAGI BULAN JULAI 2026
+                LAPORAN PEMANTAUAN HARIAN TONG RORO &amp; KEBERSIHAN RUMAH SAMPAH BAGI BULAN DISEMBER 2026
               </h3>
             </div>
 
@@ -672,13 +665,13 @@
               </div>
             </div>
 
-            <!-- Jadual Rekod Bulanan (1 haribulan hingga hujung bulan) -->
+            <!-- Jadual Rekod Bulanan -->
             <div class="overflow-x-auto">
               <table class="w-full border-collapse border border-slate-400 text-[11px]">
                 <thead>
                   <tr class="bg-slate-100 text-slate-900 font-bold uppercase text-center">
                     <th class="border border-slate-400 py-2 px-2 w-8">Bil</th>
-                    <th class="border border-slate-400 py-2 px-2">Tarikh & Masa</th>
+                    <th class="border border-slate-400 py-2 px-2">Tarikh &amp; Masa</th>
                     <th class="border border-slate-400 py-2 px-2">ID Rekod</th>
                     <th class="border border-slate-400 py-2 px-2">Nama Penyelia / Pemantau</th>
                     <th class="border border-slate-400 py-2 px-2">Konsesi</th>
@@ -689,7 +682,7 @@
                     <th class="border border-slate-400 py-2 px-1.5" title="Audit Bau">Bau</th>
                     <th class="border border-slate-400 py-2 px-1.5" title="Audit Fizikal">Fizikal</th>
                     <th class="border border-slate-400 py-2 px-2">Status Kebersihan</th>
-                    <th class="border border-slate-400 py-2 px-2">Catatan & Tindakan</th>
+                    <th class="border border-slate-400 py-2 px-2">Catatan &amp; Tindakan</th>
                   </tr>
                 </thead>
                 <tbody id="reportTableBody">
@@ -698,10 +691,8 @@
               </table>
             </div>
 
-            <!-- Ruangan Tandatangan Rasmi (Ketua Penyelia Hospital & Pengarah Hospital Kemaman) -->
+            <!-- Ruangan Tandatangan Rasmi -->
             <div class="signature-block pt-10 mt-8 grid grid-cols-1 sm:grid-cols-2 gap-12 text-xs text-slate-900">
-              
-              <!-- Kiri: Disediakan / Disemak oleh Ketua Penyelia Hospital -->
               <div class="space-y-1">
                 <p class="font-semibold">Disediakan &amp; Disemak oleh:</p>
                 <div class="h-20"></div>
@@ -713,7 +704,6 @@
                 <p class="pt-1 text-slate-600">Tarikh: ............................................</p>
               </div>
 
-              <!-- Kanan: Disahkan oleh Pengarah Hospital Kemaman -->
               <div class="space-y-1">
                 <p class="font-semibold">Disahkan oleh:</p>
                 <div class="h-20"></div>
@@ -724,7 +714,6 @@
                 <p>24000 Chukai, Kemaman, Terengganu</p>
                 <p class="pt-1 text-slate-600">Tarikh: ............................................</p>
               </div>
-
             </div>
 
           </div>
@@ -735,7 +724,7 @@
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
               <div>
-                <h3 class="font-bold text-slate-900">Jejak Audit & Log Sistem</h3>
+                <h3 class="font-bold text-slate-900">Jejak Audit &amp; Log Sistem</h3>
                 <p class="text-xs text-slate-500">Rekod automatik setiap penambahan, suntingan, dan pemadaman data</p>
               </div>
               <span id="logCountBadge" class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">0 Log</span>
@@ -745,7 +734,7 @@
                 <thead>
                   <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
                     <th class="py-3 px-4">ID Log</th>
-                    <th class="py-3 px-4">Tarikh & Masa</th>
+                    <th class="py-3 px-4">Tarikh &amp; Masa</th>
                     <th class="py-3 px-4">Pengguna / E-mel</th>
                     <th class="py-3 px-4">Tindakan</th>
                     <th class="py-3 px-4">Modul</th>
@@ -766,7 +755,7 @@
 
   <!-- MODAL PERINCIAN REKOD -->
   <div id="detailModal" class="no-print fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-wider text-teal-400">Perincian Laporan Audit</span>
@@ -809,6 +798,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
       initDefaultReportPeriod();
+      document.getElementById('f_tarikhMasa').value = getLocalDateTimeForInput();
       loadAllData();
     });
 
@@ -822,6 +812,26 @@
         yearSel.value = yyyy;
       }
       renderMonthlyReport();
+    }
+
+    // =========================================================================
+    // PEMBANTU TARIKH & MASA
+    // =========================================================================
+    function getLocalDateTimeForInput(dateObj = new Date()) {
+      const yyyy = dateObj.getFullYear();
+      const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const hh = String(dateObj.getHours()).padStart(2, '0');
+      const min = String(dateObj.getMinutes()).padStart(2, '0');
+      const ss = String(dateObj.getSeconds()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}T${hh}:${min}:${ss}`;
+    }
+
+    function formatInputToSheetDateTime(val) {
+      if (!val) return '';
+      let formatted = val.replace('T', ' ');
+      if (formatted.length === 16) formatted += ':00';
+      return formatted;
     }
 
     // =========================================================================
@@ -914,7 +924,6 @@
           document.getElementById('connectionLabel').textContent = 'Terhubung ke Google Sheet';
           document.getElementById('connectionLabel').className = 'text-[11px] text-emerald-400 truncate mt-0.5';
 
-          // Auto-pilih bulan berdasarkan rekod terkini jika ada
           if (appState.rekod.length > 0 && appState.rekod[0].tarikhMasa) {
             const m = appState.rekod[0].tarikhMasa.match(/^(\d{4})-(\d{2})/);
             if (m) {
@@ -953,7 +962,7 @@
 
       const recordPayload = {
         idRekod: document.getElementById('f_idRekod').value,
-        tarikhMasa: document.getElementById('f_tarikhMasa').value,
+        tarikhMasa: formatInputToSheetDateTime(document.getElementById('f_tarikhMasa').value),
         namaPenyelia: document.getElementById('f_namaPenyelia').value,
         jawatanGred: document.getElementById('f_jawatanGred').value,
         syarikatKonsesi: document.getElementById('f_syarikatKonsesi').value,
@@ -1024,36 +1033,32 @@
     }
 
     // =========================================================================
-    // LAPORAN BULANAN (1 HARIBULAN HINGGA HUJUNG BULAN) & PDF
+    // LAPORAN BULANAN & PDF
     // =========================================================================
     function renderMonthlyReport() {
       const month = document.getElementById('reportMonth').value;
       const year = document.getElementById('reportYear').value;
 
-      // Kira hari terakhir dalam bulan tersebut (28, 29, 30, atau 31)
       const lastDay = new Date(Number(year), Number(month), 0).getDate();
       const lastDayStr = String(lastDay).padStart(2, '0');
       const namaBulan = NAMA_BULAN[month] || month;
 
-      // Kemas kini tarikh tempoh & tajuk
       document.getElementById('repDateRangeText').textContent = `Tempoh: 01/${month}/${year} hingga ${lastDayStr}/${month}/${year}`;
       document.getElementById('repMainHeading').textContent = `LAPORAN PEMANTAUAN HARIAN TONG RORO & KEBERSIHAN RUMAH SAMPAH BAGI BULAN ${namaBulan} ${year}`;
 
       const now = new Date();
       document.getElementById('repGeneratedAt').textContent = `Tarikh Dijana: ${now.toLocaleDateString('ms-MY')} ${now.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })}`;
 
-      // Tapis rekod dari 1 haribulan hingga hujung bulan (YYYY-MM-01 hingga YYYY-MM-lastDay)
       const startPrefix = `${year}-${month}-01`;
       const endPrefix = `${year}-${month}-${lastDayStr}`;
 
       const monthlyRecords = appState.rekod
         .filter(r => {
-          const datePart = (r.tarikhMasa || '').slice(0, 10); // Format YYYY-MM-DD
+          const datePart = (r.tarikhMasa || '').slice(0, 10);
           return datePart >= startPrefix && datePart <= endPrefix;
         })
-        .sort((a, b) => (a.tarikhMasa || '').localeCompare(b.tarikhMasa || '')); // Susun menaik dari 1hb ke hujung bulan
+        .sort((a, b) => (a.tarikhMasa || '').localeCompare(b.tarikhMasa || ''));
 
-      // Kira statistik bulanan
       const total = monthlyRecords.length;
       const totalBerat = monthlyRecords.reduce((s, r) => s + (Number(r.anggaranBerat) || 0), 0);
       const memuaskan = monthlyRecords.filter(r => (r.statusKebersihan || '').toLowerCase().startsWith('memuaskan')).length;
@@ -1065,7 +1070,6 @@
       document.getElementById('repStatMemuaskan').textContent = `${memuaskan} (${pct}%)`;
       document.getElementById('repStatKurang').textContent = `${kurang} Rekod`;
 
-      // Papar jadual rasmi
       const tbody = document.getElementById('reportTableBody');
       if (monthlyRecords.length === 0) {
         tbody.innerHTML = `<tr><td colspan="13" class="border border-slate-400 py-8 text-center text-slate-500">Tiada rekod pemantauan dicatatkan dari 01/${month}/${year} hingga ${lastDayStr}/${month}/${year}.</td></tr>`;
@@ -1312,7 +1316,7 @@
       document.getElementById('roroForm').reset();
       document.getElementById('editMode').value = 'false';
       document.getElementById('f_idRekod').value = '';
-      document.getElementById('f_tarikhMasa').value = '';
+      document.getElementById('f_tarikhMasa').value = getLocalDateTimeForInput();
       document.getElementById('f_lokasiTong').value = 'Rumah Sampah Dalam Kuarters';
       document.getElementById('f_anggaranBerat').value = '2';
       document.getElementById('f_catatanTindakan').value = 'TIADA';
@@ -1324,7 +1328,10 @@
     function editRecord(rec) {
       document.getElementById('editMode').value = 'true';
       document.getElementById('f_idRekod').value = rec.idRekod;
-      document.getElementById('f_tarikhMasa').value = rec.tarikhMasa;
+
+      const formattedInputDT = (rec.tarikhMasa || '').trim().replace(' ', 'T');
+      document.getElementById('f_tarikhMasa').value = formattedInputDT;
+
       document.getElementById('f_namaPenyelia').value = rec.namaPenyelia;
       document.getElementById('f_jawatanGred').value = rec.jawatanGred;
       document.getElementById('f_syarikatKonsesi').value = rec.syarikatKonsesi;
@@ -1370,7 +1377,7 @@
             <strong class="text-slate-800">${rec.namaPenyelia}</strong>
           </div>
           <div class="p-3 bg-slate-50 rounded-xl">
-            <span class="text-slate-400 block">Jawatan & Gred</span>
+            <span class="text-slate-400 block">Jawatan &amp; Gred</span>
             <strong class="text-slate-800">${rec.jawatanGred}</strong>
           </div>
           <div class="p-3 bg-slate-50 rounded-xl">
@@ -1378,7 +1385,7 @@
             <strong class="text-slate-800">${rec.syarikatKonsesi}</strong>
           </div>
           <div class="p-3 bg-slate-50 rounded-xl">
-            <span class="text-slate-400 block">Lokasi & Kategori</span>
+            <span class="text-slate-400 block">Lokasi &amp; Kategori</span>
             <strong class="text-slate-800">${rec.lokasiTong} (${rec.kategoriSisa})</strong>
           </div>
           <div class="p-3 bg-slate-50 rounded-xl">
@@ -1393,14 +1400,14 @@
         <div class="border border-slate-200 rounded-xl p-3.5 space-y-2 text-xs">
           <div class="font-bold text-slate-700">Keputusan Audit Pematuhan:</div>
           <div class="grid grid-cols-2 gap-2">
-            <div>Lantai & Tumpahan: <b>${rec.auditLantai}</b></div>
+            <div>Lantai &amp; Tumpahan: <b>${rec.auditLantai}</b></div>
             <div>Kawalan Vektor: <b>${rec.auditVektor}</b></div>
             <div>Kawalan Bau: <b>${rec.auditBau}</b></div>
             <div>Fizikal Tong: <b>${rec.auditFizikal}</b></div>
           </div>
         </div>
         <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5 text-xs">
-          <span class="font-bold text-amber-900 block mb-1">Catatan & Tindakan:</span>
+          <span class="font-bold text-amber-900 block mb-1">Catatan &amp; Tindakan:</span>
           <p class="text-slate-700 leading-relaxed">${rec.catatanTindakan || '-'}</p>
         </div>
       `;

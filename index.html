@@ -65,6 +65,25 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Animated Marquee Announcement Bar (Korporat KKM) */
+    @keyframes kkmMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: kkmMarquee 32s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @media (max-width: 640px) {
+      .marquee-track {
+        animation-duration: 24s;
+      }
+    }
+
     @media print {
       @page {
         size: A4 landscape;
@@ -240,6 +259,43 @@
 
         <!-- ==================== 1. VIEW: DASHBOARD ==================== -->
         <section id="view-dashboard" class="view-section space-y-6">
+
+          <!-- Animated Marquee Announcement Bar (Korporat KKM) -->
+          <div class="no-print bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 text-white rounded-2xl border border-teal-800/50 shadow-sm overflow-hidden flex items-center">
+            <div class="shrink-0 bg-teal-600 px-3 sm:px-4 py-2.5 flex items-center gap-2 z-10 shadow-md">
+              <i data-lucide="megaphone" class="w-4 h-4 text-white shrink-0"></i>
+              <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap">Makluman Rasmi</span>
+            </div>
+
+            <div class="marquee-wrapper flex-1 overflow-hidden relative py-2.5">
+              <div class="marquee-track text-[11px] sm:text-xs font-semibold tracking-wide text-teal-50">
+                <div class="flex items-center gap-6 pr-6 whitespace-nowrap">
+                  <span>PEMANTAUAN HARIAN RUMAH SAMPAH</span>
+                  <span class="text-teal-400">•</span>
+                  <span>REKOD PERTUKARAN RORO</span>
+                  <span class="text-teal-400">•</span>
+                  <span>PELAPORAN KEROSAKAN FASILITI</span>
+                  <span class="text-teal-400">•</span>
+                  <span>PEMANTAUAN TINDAKAN PEMBETULAN KONTRAKTOR</span>
+                  <span class="text-teal-400">•</span>
+                  <span>KEMAS KINI REKOD DIGITAL</span>
+                  <span class="text-teal-400">•</span>
+                </div>
+                <div class="flex items-center gap-6 pr-6 whitespace-nowrap" aria-hidden="true">
+                  <span>PEMANTAUAN HARIAN RUMAH SAMPAH</span>
+                  <span class="text-teal-400">•</span>
+                  <span>REKOD PERTUKARAN RORO</span>
+                  <span class="text-teal-400">•</span>
+                  <span>PELAPORAN KEROSAKAN FASILITI</span>
+                  <span class="text-teal-400">•</span>
+                  <span>PEMANTAUAN TINDAKAN PEMBETULAN KONTRAKTOR</span>
+                  <span class="text-teal-400">•</span>
+                  <span>KEMAS KINI REKOD DIGITAL</span>
+                  <span class="text-teal-400">•</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
           <!-- KPI Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
